@@ -152,7 +152,24 @@ section.content {
 .section-heading p {
   color: var(--muted);
 }
+/* Bulleted list inside an intro: indent it under the paragraph above */
+.section-heading ul {
+  color: var(--muted);
+  margin: 8px 0 0;
+  padding-left: 2.2rem;
+}
+.section-heading li {
+  padding: 3px 0;
+}
 
+/* Tighter spacing between sections on the guide pages */
+.guide-page section.content {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.guide-page .section-heading {
+  margin-bottom: 18px;
+}
 /* Feature cards */
 
 .card-grid {
@@ -265,6 +282,39 @@ section.content {
   color: var(--text);
 }
 
+/* Numbered steps (guide pages) */
+.steps-list {
+  max-width: 650px;
+  padding-left: 1.4rem;
+}
+.steps-list li {
+  padding: 14px 0 14px 6px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+}
+.steps-list li:last-child {
+  border-bottom: none;
+}
+.steps-list strong {
+  color: var(--text);
+}
+/* Side-by-side images inside a guide step */
+.image-row {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0;
+}
+.image-row img {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 50%;
+  height: auto;
+  border-radius: 6px;
+}
+@media (max-width: 600px) {
+  .image-row { flex-direction: column; }
+  .image-row img { max-width: 100%; }
+}
 /* Projects */
 
 .projects {
@@ -322,6 +372,23 @@ section.content {
   color: var(--muted);
 }
 
+/* Support / Buy Me a Coffee */
+.landing-page footer .support {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.landing-page footer .support img {
+  display: block;
+  width: 96px;
+  height: 96px;
+  border-radius: 8px;
+  background: #fff;
+}
+.landing-page footer .support a {
+  color: var(--accent);
+  text-decoration: none;
+}
 /* Waving-flag text ("See what we're working on") */
 
 .wave-text span {

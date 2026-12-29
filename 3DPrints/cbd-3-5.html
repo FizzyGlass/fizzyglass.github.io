@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CBD 3.5 Guide | FizzyGlass</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/index.css">
+</head>
+<body class="landing-page guide-page">
+  <header>
+    <div class="logo">FizzyGlass</div>
+    <nav>
+      <a href="../index.html#Home">Home</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#printing">3D Printing</a>
+      <a href="../web_flasher.html">Web Flasher</a>
+    </nav>
+  </header>
+  <!-- Breadcrumbs -->
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="./guides.html">Guides &amp; Materials</a></li>
+      <li aria-current="page">CBD 3.5</li>
+    </ol>
+  </nav>
+  <!-- Overview -->
+  <section class="content" id="overview">
+    <div class="section-heading">
+      <h2>CBD 3.5</h2>
+      <p>
+        This guide will walk you through all the steps necessary for assembling the  3D printed case for the popular 3.5 inch CBD(Cheap Black Display).
+        This case is compatible with the <strong> ESP32-S3 FNK0104N </strong> boards sold by Freenove and Hosyond, but haven't tested any others. 
+      </p>
+      <p><br>
+        The 3D model can be found here: <a href="#" target="_blank">Here</a>.
+        The print profile contains a single front shell, but multiple battery/speaker back plates. The backplate options are as follows:
+      </p>
+      <ul>
+        <li>Speaker and boot button</li>
+        <li>Speaker, boot and reset buttons</li>
+        <li>Speaker, boot button and magnetic ring</li>
+        <li>Speaker, boot and reset buttons, and magnetic ring</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Materials -->
+  <section class="content" id="materials">
+    <div class="section-heading">
+      <h2>Materials</h2>
+      <p>
+        TODO: short intro to what you need before you start.
+      </p>
+    </div>
+    <ul class="requirements-list">
+      <li><strong>TODO: item</strong> — TODO: details, quantity, or link.</li>
+      <li><strong>TODO: item</strong> — TODO: details, quantity, or link.</li>
+      <li><strong>TODO: item</strong> — TODO: details, quantity, or link.</li>
+    </ul>
+  </section>
+  <!-- Steps -->
+  <section class="content" id="steps">
+    <div class="section-heading">
+      <h2>Step-by-step assembly guide</h2>
+    </div>
+    <ol class="steps-list">
+      <li><strong>Clear Supports</strong> — The print profile includes supports for the screw holes. You can use the tip of a screwdriver to clear the supports.
+        <img src="../images/CBD_3.5/Supports.JPG" style="max-width: 500px; max-height: 500px; width: auto; height: auto;">
+      </li>
+      <li><strong>Insert Screen</strong> — Insert the CBD screen into the shell   making sure the USB-C port is facing the right way.
+        
+        <div class="image-row">
+          <img src="../images/CBD_3.5/Step2_1.JPG" alt="CBD screen being inserted into the shell">
+          <img src="../images/CBD_3.5/Step2_2.JPG" alt="CBD screen seated in the shell">
+        </div>
+
+        <p>You may also remove the screen protector that came with the screen at this point if you'd like, but I recommend leaving it until the end.
+        </p>
+
+         </br>
+         <p>
+          <b>Note:</b> the shell was designed to be a tight fit, so be careful not to damage any components.
+        </p>
+      </li>
+      <li><strong>Secure Screen</strong> — Insert an M3 screws to each corner and secure them with the brass spaces from the inside using the 5mm nut driver bit until flush. Be careful not to strip or overtighten the screws.
+      
+        <p><img src="../images/CBD_3.5/Step3.JPG" style="max-width: 500px; max-height: 500px; width: auto; height: auto;"></p>
+      
+      </li>
+      <li><strong>Extend the Speaker Connection</strong> — The speaker that comes with the screen has a very short cable that won't reach the board. Although adding a speaker is technically optional, there are multiple ways to extend the wire that don't require any soldering. I do however recommend adding some heat shrink tubing or electrical tape to prevent shorts.
+      
+        <p><br><img src="../images/CBD_3.5/Speaker.JPG" style="max-width: 500px; max-height: 500px; width: auto; height: auto;"></p>
+      
+      </li>
+      <li><strong>(Optional)Add Magnetic Ring</strong> — This is an optional step but having a magnetic ring adds new avenues for mounting other accessories and attaching the screen to things like car mounts.
+        
+        <p><br><img src="../images/CBD_3.5/Step5_1.JPG" style="max-width: 500px; max-height: 500px; width: auto; height: auto;"></p>
+      
+        <p><br>Start by testing which side of the magnetic ring has a stronger hold (this might vary depending on which brand you purchase).</p>
+        
+        <p><br><img src="../images/CBD_3.5/Step5_2.JPG" style="max-width: 500px; max-height: 500px; width: auto; height: auto;"></p>
+
+        <p><br/>In this case the white side is the weaker side and therefore will face up towards the battery.</p>
+
+          <p><br><img src="../images/CBD_3.5/Magnet_Ring_3.JPG" style="max-width: 500px; max-height: 500px; width: auto; height: auto;"></p>
+
+        <p></br>The extra lower magnet is not used.</p>
+
+      </li>
+      <li><strong>Connect Battery and Speaker</strong> — The battery and speaker are held in place with just friction but you can add some double-sided tape to the back of the battery to ensure it never shifts during transport.
+      
+        <p><br><img src="../images/CBD_3.5/Step6.JPG" style="max-width: 500px; max-height: 500px; width: auto; height: auto;"></p>
+
+        <p><strong>Note:</strong> Make sure not to mix the speaker and battery connectors or you will fry your board.</p>
+      </li>
+      <li><strong>Final Step</strong> — With the battery and speaker in place, line up both halfs and make sure that all wires are safely tucked inside.
+      
+      <p></br>Screw the back side of the shell with the remaining M3 screws (do not overtighten) and make sure the boot and reset button function properly.</p>
+
+      <p><br><img src="../images/CBD_3.5/Step7_1.JPG" style="max-width: 500px; max-height: 500px; width: auto; height: auto;"></p>
+
+      <p></br>All done! you may now insert the micro SD card and flash the board -- if you haven't already done so. Enjoy!</p>
+
+      <p><br><img src="../images/CBD_3.5/Step7_2.JPG" style="max-width: 500px; max-height: 500px; width: auto; height: auto;"></p>
+
+      </li>
+    </ol>
+  </section>
+
+  <footer>
+    <div>
+      <strong>
+        FizzyGlass <p><span aria-hidden="true">●</span> Make. Play. Discover.</p>
+      </strong>
+    </div>
+    <div class="support">
+      <a href="https://buymeacoffee.com/fizzyglass" target="_blank" rel="noopener">
+        <img src="../images/buymeacoffee-qr.png" alt="QR code linking to buymeacoffee.com/fizzyglass" width="96" height="96" loading="lazy">
+      </a>
+      <p>
+        Enjoy the projects?<br>
+        <a href="https://buymeacoffee.com/fizzyglass" target="_blank" rel="noopener">Buy me a coffee ☕</a>
+      </p>
+    </div>
+    <p>
+      © 2026 FizzyGlass. All rights reserved.
+    </p>
+  </footer>
+</body>
+</html>
