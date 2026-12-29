@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>MeshMash | FizzyGlass</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/index.css">
+</head>
+
+<body class="landing-page">
+
+  <header>
+    <div class="logo">FizzyGlass</div>
+
+    <nav>
+      <a href="./index.html#Home">Home</a>
+      <a href="./index.html#projects">Projects</a>
+      <a href="./index.html#printing">3D Printing</a>
+      <a href="./web_flasher.html">Web Flasher</a>
+    </nav>
+
+  </header>
+
+  <!-- Breadcrumbs -->
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol>
+      <li><a href="./index.html">Home</a></li>
+      <li><a href="./index.html#projects">Projects</a></li>
+      <li aria-current="page">MeshMash</li>
+    </ol>
+  </nav>
+
+  <!-- About -->
+  <section class="content" id="about">
+
+    <div class="section-heading">
+      <h2>About</h2>
+      <p>
+        What MeshMash does and what it runs on.
+      </p>
+    </div>
+
+    <div class="card-grid">
+
+      <div class="landing-card">
+        <div class="card-icon" aria-hidden="true">🖥</div>
+        <h3>ESP32-S3 touchscreen</h3>
+        <p>
+          Runs on a Freenove/Hosyond FNK0104N board with a
+          3.5" 480x320 display.
+        </p>
+      </div>
+
+      <div class="landing-card">
+        <div class="card-icon" aria-hidden="true">📡</div>
+        <h3>MeshCore &amp; Meshtastic</h3>
+        <p>
+          Connects to a MeshCore or Meshtastic radio over
+          Bluetooth to send and receive mesh messages.
+        </p>
+      </div>
+
+      <div class="landing-card">
+        <div class="card-icon" aria-hidden="true">🔊</div>
+        <h3>Clock &amp; sound</h3>
+        <p>
+          Shows a clock, plays sound effects, and loads emoji
+          and custom fonts from an SD card.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- What you need -->
+  <section class="content projects" id="requirements">
+
+    <div class="section-heading">
+      <h2>What you need</h2>
+      <p>
+        Everything required before you flash the board.
+      </p>
+    </div>
+
+    <ul class="requirements-list">
+      <li><strong>The board</strong> — a Freenove or Hosyond FNK0104N board (ESP32-S3, 3.5" 480x320).</li>
+      <li><strong>A USB cable</strong> — one that carries data, not a charge-only cable.</li>
+      <li><strong>A microSD card</strong> — up to 32GB, formatted as FAT32, for the media files.</li>
+      <li><strong>Chrome or Edge 115+</strong> — on the computer you'll flash from; the flasher uses Web Serial.</li>
+      <li><strong>3D printed case (Optional)</strong> — files and instructions coming soon..</li>
+    </ul>
+  </section>
+
+  <!-- Get started -->
+  <section class="content" id="get-started">
+
+    <div class="flasher-callout">
+      <div>
+        <h2>Get started</h2>
+
+        <ol style="margin-left:1.2rem;line-height:1.6;margin-top:.75rem;">
+          <li>Download <a href="./sd_card_files/MeshMash.zip">MeshMash.zip</a> and unzip it to the root of your SD card.</li>
+          <li>Put the card in the board.</li>
+          <li>Open the Web Flasher and flash the latest MeshMash build.</li>
+          <li>Done!</li>
+        </ol>
+      </div>
+
+      <a href="./web_flasher.html" class="button">
+        <span aria-hidden="true">⚡</span> Open Web Flasher
+      </a>
+    </div>
+
+  </section>
+
+  <!-- User guide -->
+  <section class="content" id="user-guide">
+
+    <div class="section-heading">
+      <h2>User guide</h2>
+      <p>
+        What to know once MeshMash is flashed and running.
+      </p>
+    </div>
+
+    <div class="guide-group">
+      <h3>Pairing a radio</h3>
+      <ul>
+        <li>Open <strong>Radio Settings</strong> to scan for nearby radios, then tap one to pair. Type the PIN if it's asked for.</li>
+        <li>You can connect a MeshCore radio and a Meshtastic radio at the same time (Radio Settings → "Connect both networks"), or one at a time.</li>
+        <li>Contacts and channels sync automatically once a radio is connected. Radio Settings also shows each link's status: battery, LoRa settings, firmware, and Bluetooth signal.</li>
+        <li>A Bluetooth keyboard can be paired for typing; <kbd>Esc</kbd> works as Back.</li>
+      </ul>
+    </div>
+
+    <div class="guide-group">
+      <h3>Chats</h3>
+      <ul>
+        <li>Messages are grouped into the radios' Public channel, other channels, and direct messages with contacts, with delivery ticks and signal details on each message.</li>
+        <li>Without an SD card, only the last 50 messages are kept in memory and are lost on restart. With a card, up to 1000 are saved (private chats are encrypted on the card).</li>
+      </ul>
+    </div>
+
+    <div class="guide-group">
+      <h3>Nodes &amp; location</h3>
+      <ul>
+        <li><strong>Nearby Nodes</strong> lists the nodes and contacts the radios know about, with distance shown when a position is known.</li>
+        <li><strong>GPS</strong> settings show each radio's position and fix, let you clear the stored location, and (MeshCore only) choose whether to share your location in adverts.</li>
+      </ul>
+    </div>
+
+    <div class="guide-group">
+      <h3>Nearby Scanner</h3>
+      <ul>
+        <li>Flags nearby Bluetooth and Wi-Fi devices worth a second look: possible card skimmers, trackers, Bluetooth spam attacks, hacking tools, possible hidden cameras, fake networks and Wi-Fi jamming. A warning means "worth a closer look," not proof.</li>
+        <li>Tracker warnings are optional and off by default; turn them on in the scanner.</li>
+        <li>The ESP32-S3 has no classic Bluetooth, so classic-only skimmers (HC-05/HC-06) won't show up.</li>
+      </ul>
+    </div>
+
+    <div class="guide-group">
+      <h3>Hardware controls</h3>
+      <ul>
+        <li>A short press of <strong>BOOT</strong> wakes or undims the screen. While the screen is on, a short press turns it off.</li>
+        <li>Hold <strong>BOOT</strong> for 3 seconds and release to power the board off; press it again to turn back on.</li>
+        <li>Settings lets you switch portrait/landscape, and set brightness, dimming, and the auto-off timeout (30 sec, 1 min, 3 min, or never).</li>
+        <li>The board has no battery-backed clock, so the time needs to be synced again after it loses power (the Web Flasher can do this automatically after flashing).</li>
+        <li>A small easter egg is hiding somewhere in the UI. Can you find it?</li>
+      </ul>
+    </div>
+
+  </section>
+
+  <footer>
+    <div>
+      <strong>
+        FizzyGlass <p><span aria-hidden="true">●</span> Make. Play. Discover.</p>
+      </strong>
+
+    </div>
+
+    <p>
+      © 2026 FizzyGlass. All rights reserved.
+    </p>
+
+  </footer>
+
+</body>
+
+</html>

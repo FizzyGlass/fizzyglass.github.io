@@ -1,0 +1,404 @@
+/* Styles specific to index.html (the FizzyGlass landing page). */
+/* Shared variables, the box-sizing reset and the base body rule live in style.css. */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.landing-page {
+  line-height: 1.6;
+}
+
+/* Navigation */
+
+header {
+  background: var(--surface);
+  padding: 18px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  color: var(--accent);
+  font-size: 27px;
+  font-weight: 800;
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+/* Breadcrumbs */
+
+.breadcrumbs {
+  padding: 14px 9%;
+  font-size: 13px;
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  list-style: none;
+}
+
+.breadcrumbs li + li::before {
+  content: "/";
+  color: var(--muted);
+  margin: 0 8px;
+}
+
+.breadcrumbs a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  color: var(--accent);
+}
+
+.breadcrumbs li[aria-current="page"] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Hero */
+
+.hero {
+  position: relative;
+  color: #fff;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #000 url("../images/FizzyBanner.png") center / cover no-repeat;
+  overflow: hidden;
+}
+
+.hero::before {
+  /* darken the banner photo so text stays readable over it */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(13, 17, 23, .55), rgba(13, 17, 23, .88));
+}
+
+.hero-content {
+  position: relative;
+  max-width: 650px;
+  padding: 0 1.5rem;
+}
+
+.hero h1 {
+  font-size: clamp(40px, 6vw, 64px);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  color: var(--text);
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  padding: 12px 25px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: background .2s;
+}
+
+.button:hover {
+  background: var(--green);
+}
+
+/* General sections */
+
+section.content {
+  padding: 25px 9%;
+}
+
+.section-heading {
+  margin-bottom: 35px;
+}
+
+.section-heading h2 {
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.section-heading p {
+  color: var(--muted);
+}
+
+/* Feature cards */
+
+.card-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* Projects grid while only one card is shown: one column, not stretched edge to edge */
+.card-grid-single {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.landing-card {
+  background: var(--surface);
+  padding: 30px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  transition: transform .2s;
+}
+
+.landing-card:hover {
+  transform: translateY(-4px);
+}
+
+.card-icon {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.landing-card h3 {
+  margin-bottom: 10px;
+  font-size: 19px;
+  color: var(--text);
+}
+
+.landing-card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.landing-card a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* User guide groups (subheading + list) */
+
+.guide-group {
+  max-width: 700px;
+  margin-bottom: 28px;
+}
+
+.guide-group:last-child {
+  margin-bottom: 0;
+}
+
+.guide-group h3 {
+  font-size: 17px;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.guide-group ul {
+  list-style: none;
+}
+
+.guide-group li {
+  position: relative;
+  padding: 6px 0 6px 20px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.guide-group li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.guide-group li strong {
+  color: var(--text);
+}
+
+/* Requirements list (plain list instead of a card grid) */
+
+.requirements-list {
+  list-style: none;
+  max-width: 650px;
+}
+
+.requirements-list li {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.requirements-list li:last-child {
+  border-bottom: none;
+}
+
+.requirements-list strong {
+  color: var(--text);
+}
+
+/* Projects */
+
+.projects {
+  background: var(--surface);
+}
+
+.project-status {
+  display: inline-block;
+  font-size: 11px;
+  color: var(--accent);
+  background: rgba(88, 166, 255, .12);
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+/* Web Flasher callout */
+
+.flasher-callout {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 12px;
+  padding: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.flasher-callout p {
+  color: var(--muted);
+  max-width: 550px;
+  margin-top: 10px;
+}
+
+.flasher-callout a:not(.button) {
+  color: var(--accent);
+}
+
+/* Footer */
+
+.landing-page footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  color: var(--text);
+  padding: 35px 9%;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.landing-page footer p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Waving-flag text ("See what we're working on") */
+
+.wave-text span {
+  display: inline-block;
+  animation: wave 2.2s ease-in-out infinite;
+}
+
+@keyframes wave {
+  0%, 60%, 100% { transform: translateY(0) rotate(0deg); }
+  30% { transform: translateY(-6px) rotate(-6deg); }
+}
+
+.wave-text span:nth-child(1)  { animation-delay: 0.00s; }
+.wave-text span:nth-child(2)  { animation-delay: 0.08s; }
+.wave-text span:nth-child(3)  { animation-delay: 0.16s; }
+.wave-text span:nth-child(4)  { animation-delay: 0.24s; }
+.wave-text span:nth-child(5)  { animation-delay: 0.32s; }
+.wave-text span:nth-child(6)  { animation-delay: 0.40s; }
+.wave-text span:nth-child(7)  { animation-delay: 0.48s; }
+.wave-text span:nth-child(8)  { animation-delay: 0.56s; }
+.wave-text span:nth-child(9)  { animation-delay: 0.64s; }
+.wave-text span:nth-child(10) { animation-delay: 0.72s; }
+.wave-text span:nth-child(11) { animation-delay: 0.80s; }
+.wave-text span:nth-child(12) { animation-delay: 0.88s; }
+.wave-text span:nth-child(13) { animation-delay: 0.96s; }
+.wave-text span:nth-child(14) { animation-delay: 1.04s; }
+.wave-text span:nth-child(15) { animation-delay: 1.12s; }
+.wave-text span:nth-child(16) { animation-delay: 1.20s; }
+.wave-text span:nth-child(17) { animation-delay: 1.28s; }
+.wave-text span:nth-child(18) { animation-delay: 1.36s; }
+.wave-text span:nth-child(19) { animation-delay: 1.44s; }
+.wave-text span:nth-child(20) { animation-delay: 1.52s; }
+.wave-text span:nth-child(21) { animation-delay: 1.60s; }
+.wave-text span:nth-child(22) { animation-delay: 1.68s; }
+.wave-text span:nth-child(23) { animation-delay: 1.76s; }
+.wave-text span:nth-child(24) { animation-delay: 1.84s; }
+.wave-text span:nth-child(25) { animation-delay: 1.92s; }
+.wave-text span:nth-child(26) { animation-delay: 2.00s; }
+.wave-text span:nth-child(27) { animation-delay: 2.08s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wave-text span { animation: none; }
+  html { scroll-behavior: auto; }
+  .landing-card { transition: none; }
+  .landing-card:hover { transform: none; }
+}
+
+/* Responsive */
+
+@media(max-width: 800px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .flasher-callout {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media(max-width: 550px) {
+  header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  nav {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  section.content {
+    padding: 35px 6%;
+  }
+
+  .landing-page footer {
+    flex-direction: column;
+  }
+}

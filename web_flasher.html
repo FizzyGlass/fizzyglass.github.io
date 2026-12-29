@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FizzyGlass Web Flasher</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="flasher-page">
+
+  <a href="./index.html" class="home-link"><span aria-hidden="true">←</span> Home</a>
+  <h1><span aria-hidden="true">⚡</span> Web Flasher</h1>
+  <p class="subtitle">Flash your board directly from the browser using Web Serial</p>
+
+  <div id="unsupportedBanner" role="alert">
+    ⚠️ Your browser does not support the <strong>Web Serial API</strong>. Please use
+    <a href="https://www.google.com/chrome/" target="_blank">Chrome</a> or
+    <a href="https://www.microsoft.com/en-us/edge" target="_blank">Edge</a> 115+.
+  </div>
+
+  <!-- ── Firmware file ───────────────────────────────────────────────────── -->
+  <div class="card" id="firmwareCard">
+    <h2>1 · Firmware Binary (.bin)</h2>
+    <div class="row" style="gap:1.5rem;flex-wrap:wrap;margin-bottom:.85rem;">
+      <div class="baud-row">
+        <label for="boardSelect">Board:</label>
+        <select id="boardSelect" style="min-width:260px;"></select>
+      </div>
+      <div class="baud-row">
+        <label for="firmwareSelect">Firmware:</label>
+        <select id="firmwareSelect" style="min-width:260px;"></select>
+      </div>
+    </div>
+    <details class="fold" id="manualFirmware">
+      <summary>Or use your own .bin file</summary>
+      <div id="dropzone" tabindex="0" role="button" aria-label="Choose a .bin file, or drag and drop it here"
+           onclick="if (!app.busy) document.getElementById('fileInput').click()"
+           onkeydown="if ((event.key === 'Enter' || event.key === ' ') && !app.busy) { event.preventDefault(); document.getElementById('fileInput').click(); }">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M12 16v-8M8 12l4-4 4 4"/>
+          <rect x="3" y="3" width="18" height="18" rx="3" ry="3"/>
+        </svg>
+        <p><strong>Click to browse</strong> or drag &amp; drop your .bin file here</p>
+        <p style="margin-top:.4rem;font-size:.78rem;">Compile in Arduino IDE → Sketch → Export Compiled Binary</p>
+      </div>
+      <input type="file" id="fileInput" accept=".bin" aria-label="Choose a .bin file" />
+    </details>
+    <div id="fileInfo">
+      <div class="name" id="fileName">–</div>
+      <div class="size" id="fileSize">–</div>
+    </div>
+  </div>
+
+  <!-- ── Port & flash options ───────────────────────────────────────────── -->
+  <div class="card" id="flashCard">
+    <h2>2 · Port, Options &amp; Flash</h2>
+    <div class="row" style="margin-bottom:.85rem;">
+      <button class="secondary" id="btnConnect" onclick="connectPort()"><span aria-hidden="true">🔌</span> Select Port</button>
+      <button class="danger"    id="btnDisconnect" onclick="disconnectPort()" style="display:none">Disconnect</button>
+      <span id="portLabel" style="color:var(--muted);font-size:.85rem;">No port selected</span>
+      <span id="status" role="status" aria-live="polite">Disconnected</span>
+    </div>
+
+    <div class="row" style="gap:1.5rem;flex-wrap:wrap;margin-bottom:.85rem;">
+      <div class="baud-row">
+        <label for="baudRate">Baud rate:</label>
+        <select id="baudRate">
+          <option value="460800" selected>460800 (fast)</option>
+          <option value="921600">921600 (fastest)</option>
+          <option value="230400">230400</option>
+          <option value="115200">115200</option>
+        </select>
+      </div>
+      <div class="baud-row">
+        <label for="flashOffset">Flash offset:</label>
+        <select id="flashOffset">
+          <option value="0x0000" selected>0x0000 (merged .bin, ESP32-S3)</option>
+          <option value="0x10000">0x10000 (app-only .bin)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row" style="gap:1.25rem;flex-wrap:wrap;">
+      <label class="opt">
+        <input type="checkbox" id="chkErase" />
+        Erase whole chip first (slow, not needed for updates)
+      </label>
+      <label class="opt" title="Leaves the board's saved settings (NVS partition) as they are. Turn off to reset them.">
+        <input type="checkbox" id="chkKeepSettings" checked />
+        Keep the board's saved settings
+      </label>
+      <label class="opt">
+        <input type="checkbox" id="chkReset" checked />
+        Reset device after flashing
+      </label>
+      <label class="opt" title="Sets the MeshMash clock from this computer once the board has restarted. Needs &quot;Reset device after flashing&quot;.">
+        <input type="checkbox" id="chkAutoTime" checked />
+        Sync the time after flashing MeshMash
+      </label>
+      <label class="opt">
+        <input type="checkbox" id="chkVerbose" />
+        Verbose log
+      </label>
+    </div>
+
+    <div style="text-align:center;margin-top:1.1rem;">
+      <button class="primary" id="btnFlash" onclick="startFlash()" disabled>
+        <span aria-hidden="true">⚡</span> Flash Firmware
+      </button>
+      <p style="margin-top:.75rem;font-size:.8rem;color:var(--muted);">
+        Make sure the device is in <strong>download mode</strong>:
+        hold <kbd>BOOT</kbd>, press &amp; release <kbd>RST</kbd>, then release <kbd>BOOT</kbd>.
+        The ESP32-S3 on the FNK0104N often enters download mode automatically.
+      </p>
+    </div>
+
+    <div id="progressWrap">
+      <progress id="progressBar" value="0" max="100"></progress>
+      <div id="progressLabel">0%</div>
+    </div>
+
+    <!-- ── Log ───────────────────────────────────────────────────────────── -->
+    <div style="padding-top: 25px;">
+      <h2 style="text-align: center;">Flash Log</h2>
+      <div id="log" role="log" aria-label="Flash log"></div>
+    </div>
+  </div>
+
+  <!-- ── Board clock (optional, closed until clicked) ───────────────────── -->
+  <details class="card" id="clockCard">
+    <summary><h2>3 · Board Clock (optional)</h2></summary>
+    <div class="row" style="gap:1rem;flex-wrap:wrap;">
+      <button class="secondary" id="btnSyncTime" onclick="syncTime()" disabled><span aria-hidden="true">🕒</span> Sync Time</button>
+      <span id="clockStatus" role="status" aria-live="polite" style="color:var(--muted);font-size:.85rem;">
+        Sets the MeshMash clock (top right of the screen) from this computer. Select the port first.
+      </span>
+    </div>
+    <p style="margin-top:.75rem;font-size:.8rem;color:var(--muted);">
+      The board has no battery-backed clock, so sync again after the board loses power.
+      The time is also set automatically after flashing MeshMash (see the options in step 2).
+    </p>
+  </details>
+  <!-- ── Serial monitor ────────────────────────────────────────────────── -->
+  <details class="card" id="monitorCard">
+    <summary><h2>Serial Monitor</h2></summary>
+    <div id="serialLog" role="log" aria-label="Serial monitor output"></div>
+    <div class="serial-row">
+      <label for="monitorBaud" class="sr-only">Monitor baud rate</label>
+      <select id="monitorBaud" style="width:140px;">
+        <option value="115200" selected>115200</option>
+        <option value="921600">921600</option>
+        <option value="9600">9600</option>
+      </select>
+      <button class="secondary" id="btnMonitorStart" onclick="toggleMonitor()"><span aria-hidden="true">▶</span> Open Monitor</button>
+      <label for="serialInput" class="sr-only">Text to send over serial</label>
+      <input type="text" id="serialInput" placeholder="Send a string…" onkeydown="serialEnter(event)" />
+      <button class="secondary" onclick="sendSerial()">Send</button>
+      <button class="secondary" onclick="clearMonitor()">Clear</button>
+    </div>
+  </details>
+
+  <footer>
+    Uses the <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API" target="_blank">Web Serial API</a>
+    and <a href="https://github.com/esphome/esptool-js" target="_blank">esptool-js</a> for flashing.
+    Requires Chrome / Edge 89+.
+  </footer>
+
+
+  <!-- CryptoJS: MD5 of the image so the stub can verify what was written -->
+  <script src="./js/crypto-js.min.js"></script>
+
+  <!-- UI script (classic, not a module) so file selection works even if
+       esptool-js fails to load. Shared state lives on window.app. -->
+  <script src="./js/boards.js"></script>
+  <script src="./js/app.js"></script>
+
+  <!-- Flashing + serial monitor (needs esptool-js) -->
+  <script type="module" src="./js/flasher.js"></script>
+</body>
+</html>
