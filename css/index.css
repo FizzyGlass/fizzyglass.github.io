@@ -299,6 +299,15 @@ section.content {
   color: var(--muted);
 }
 
+/* Inline links in guide-page intro paragraphs: same accent colour as the list links */
+.guide-page .section-heading p a:not(.button),
+.guide-page .section-heading p a:not(.button):visited {
+  color: var(--accent);
+  text-decoration: none;
+}
+.guide-page .section-heading p a:not(.button):hover {
+  text-decoration: underline;
+}
 /* Links in the list: one per line, in the site's accent colour */
 .requirements-list a,
 .requirements-list a:visited {
