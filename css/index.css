@@ -299,6 +299,18 @@ section.content {
   color: var(--muted);
 }
 
+/* Links in the list: one per line, in the site's accent colour */
+.requirements-list a,
+.requirements-list a:visited {
+  display: block;
+  margin-top: 4px;
+  color: var(--accent);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.requirements-list a:hover {
+  text-decoration: underline;
+}
 .requirements-list li:last-child {
   border-bottom: none;
 }
