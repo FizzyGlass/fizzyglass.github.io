@@ -203,6 +203,13 @@ section.content {
   margin-bottom: 15px;
 }
 
+/* Same icon slot height on the guide cards so the titles line up */
+.guide-page .card-icon { min-height: 96px; }
+.card-icon img {
+  display: block;
+  height: 96px;
+  width: auto;
+}
 .landing-card h3 {
   margin-bottom: 10px;
   font-size: 19px;
@@ -222,6 +229,24 @@ section.content {
   font-size: 14px;
 }
 
+/* Small screenshots in the top-right corner of a project card; the text wraps around them */
+.landing-card.has-preview { display: flow-root; }
+.card-preview {
+  float: right;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 0 6px 16px;
+}
+.card-preview img {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+@media (max-width: 600px) {
+  .card-preview img[width="108"] { width: 87px; height: 58px; }
+  .card-preview img[width="48"] { width: 39px; height: 58px; }
+}
 /* User guide groups (subheading + list) */
 
 .guide-group {
@@ -265,7 +290,7 @@ section.content {
 
 .requirements-list {
   list-style: none;
-  max-width: 650px;
+  max-width: 900px;
 }
 
 .requirements-list li {
@@ -284,7 +309,7 @@ section.content {
 
 /* Numbered steps (guide pages) */
 .steps-list {
-  max-width: 650px;
+  max-width: 900px;
   padding-left: 1.4rem;
 }
 .steps-list li {
@@ -314,6 +339,33 @@ section.content {
 @media (max-width: 600px) {
   .image-row { flex-direction: column; }
   .image-row img { max-width: 100%; }
+}
+/* Screenshots: landscape and portrait shown at the same height */
+.screenshot-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 760px;
+}
+.screenshot-row figure { margin: 0; }
+.screenshot-row .landscape { flex: 9 1 0; }
+.screenshot-row .portrait { flex: 4 1 0; }
+.screenshot-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.screenshot-row figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .screenshot-row { flex-direction: column; }
+  .screenshot-row .landscape, .screenshot-row .portrait { flex: none; width: 100%; }
 }
 /* Projects */
 
