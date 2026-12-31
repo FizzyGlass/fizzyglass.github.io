@@ -138,24 +138,25 @@ fileInput.addEventListener("change", e => {
 });
 
 // ── Board and firmware lists (js/boards.js) ─────────────────────────────
+// Choosing a board lists its firmware and loads the first one (the newest) by itself, so the right
+// image goes with the board. Nothing is chosen until you pick a board: that way nobody flashes
+// another board's image just because it was first in the list.
 const boardSelect = $("boardSelect"), firmwareSelect = $("firmwareSelect");
 const BOARDS = window.BOARDS || [];
 function currentBoard() { return BOARDS.find(b => b.id === boardSelect.value); }
 function fillFirmwareList() {
   const board = currentBoard();
   firmwareSelect.innerHTML = "";
-  firmwareSelect.add(new Option("Select firmware…", ""));
+  firmwareSelect.add(new Option(board ? "Select firmware…" : "Choose a board first", ""));
   (board ? board.firmware : []).forEach((fw, i) => firmwareSelect.add(new Option(fw.name, String(i))));
 }
-BOARDS.forEach(b => boardSelect.add(new Option(b.name, b.id)));
-if (BOARDS.length === 0) {
-  boardSelect.add(new Option("No boards listed", ""));
-  $("manualFirmware").open = true;                         // nothing to pick from: show the file chooser
+function clearFirmware() {                                  // nothing loaded: Flash stays disabled
+  app.firmware = null;
+  $("fileInfo").style.display = "none";
+  app.refreshFlashBtn();
 }
-fillFirmwareList();
-boardSelect.addEventListener("change", fillFirmwareList);
-// Picking a firmware loads it from this folder (needs http, like the flasher itself)
-firmwareSelect.addEventListener("change", async () => {
+let firmwareLoadId = 0;                                     // a newer choice makes an older download's result stale
+async function loadListedFirmware() {
   const board = currentBoard();
   const fw = board && firmwareSelect.value !== "" ? board.firmware[Number(firmwareSelect.value)] : null;
   if (!fw) return;
@@ -165,15 +166,38 @@ firmwareSelect.addEventListener("change", async () => {
     firmwareSelect.value = "";
     return;
   }
+  const mine = ++firmwareLoadId;
   try {
     const res = await fetch(fw.file, { cache: "no-store" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    setFirmware(fw.file.split("/").pop(), await res.arrayBuffer(), fw.offset, !!fw.syncTime);
+    const buf = await res.arrayBuffer();
+    if (mine !== firmwareLoadId) return;                    // another board or firmware was chosen meanwhile
+    setFirmware(fw.file.split("/").pop(), buf, fw.offset, !!fw.syncTime);
   } catch (err) {
+    if (mine !== firmwareLoadId) return;
     app.log(`Could not load ${fw.file}: ${err.message || err}. Run ./build.sh first.`, "err");
     firmwareSelect.value = "";
   }
+}
+if (BOARDS.length === 0) {
+  boardSelect.add(new Option("No boards listed", ""));
+  $("manualFirmware").open = true;                         // nothing to pick from: show the file chooser
+} else {
+  boardSelect.add(new Option("Select your board…", ""));
+  BOARDS.forEach(b => boardSelect.add(new Option(b.name, b.id)));
+}
+fillFirmwareList();
+boardSelect.addEventListener("change", () => {
+  firmwareLoadId++;                                         // drops a download still in progress
+  clearFirmware();                                          // the old board's image must not stay loaded
+  fillFirmwareList();
+  const board = currentBoard();
+  if (board && board.firmware.length) {                     // the board's own firmware, the newest first
+    firmwareSelect.value = "0";
+    loadListedFirmware();
+  }
 });
+firmwareSelect.addEventListener("change", loadListedFirmware);
 // ── Environment checks ──────────────────────────────────────────────────
 if (!("serial" in navigator)) {
   $("unsupportedBanner").style.display = "block";
@@ -190,6 +214,6 @@ window.addEventListener("load", () => {
             "file, but flashing is disabled.", "err");
     app.setStatus("error", "Flasher unavailable");
   } else {
-    app.log("Ready. Choose a board and firmware (or your own .bin file) and select the port.", "muted");
+    app.log("Ready. Choose your board (its firmware loads by itself, or use your own .bin file) and select the port.", "muted");
   }
 });
