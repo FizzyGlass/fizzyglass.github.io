@@ -6,7 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>MeshMash | FizzyGlass</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="../images/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="../images/icon.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/index.css">
 </head>
@@ -125,15 +127,15 @@
         The home screen in landscape and portrait. You can switch between them in Settings.
       </p>
     </div>
-    <div class="screenshot-row">
-      <figure class="portrait">
+    <div class="gallery" data-gallery>
+      <button type="button" class="gallery-item">
         <img src="../images/MeshMash/Home_Portrait.png" alt="MeshMash home screen in portrait: Choose your mesh, with MeshCore, Meshtastic and Nearby Nodes cards" width="640" height="960" loading="lazy">
-        <figcaption>Portrait</figcaption>
-      </figure>
-      <figure class="landscape">
+        <span class="gallery-cap">Portrait</span>
+      </button>
+      <button type="button" class="gallery-item">
         <img src="../images/MeshMash/Home_Landscape.png" alt="MeshMash home screen in landscape: Choose your mesh, with MeshCore and Meshtastic cards" width="960" height="640" loading="lazy">
-        <figcaption>Landscape</figcaption>
-      </figure>
+        <span class="gallery-cap">Landscape</span>
+      </button>
     </div>
   </section>
   <!-- User guide -->
@@ -217,6 +219,7 @@
 
   </footer>
 
+  <script src="../js/gallery.js" defer></script>
 </body>
 
 </html>

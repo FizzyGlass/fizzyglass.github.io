@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CBD 3.5 Guide | FizzyGlass</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="../images/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="../images/icon.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/index.css">
 </head>
@@ -44,10 +46,19 @@
         <li>Speaker, boot button and magnetic ring</li>
         <li>Speaker, boot and reset buttons, and magnetic ring</li>
       </ul>
-      <div>
-        <img src="../images/CBD_3.5/IMG_6356.png" alt="CBD 3.5 case, front view" style="max-width: 500px; max-height: 500px; width: auto; height: auto;">
-        <img src="../images/CBD_3.5/Boot&Reset.png" alt="CBD 3.5 empty shell, front view" style="max-width: 500px; max-height: 500px; width: auto; height: auto;">
-        <img src="../images/CBD_3.5/BootOnly.png" alt="CBD 3.5 empty shell, front view" style="max-width: 500px; max-height: 500px; width: auto; height: auto;">
+      <div class="gallery" data-gallery>
+        <button type="button" class="gallery-item">
+          <img src="../images/CBD_3.5/IMG_6356_2.webp" alt="CBD 3.5 front shell with the screen installed" loading="lazy">
+          <span class="gallery-cap">Front shell</span>
+        </button>
+        <button type="button" class="gallery-item">
+          <img src="../images/CBD_3.5/Boot&Reset.webp" alt="CBD 3.5 back plate with speaker holes, boot and reset button cutouts" loading="lazy">
+          <span class="gallery-cap">Back plate: boot and reset buttons</span>
+        </button>
+        <button type="button" class="gallery-item">
+          <img src="../images/CBD_3.5/BootOnly.webp" alt="CBD 3.5 back plate with speaker holes and a boot button cutout" loading="lazy">
+          <span class="gallery-cap">Back plate: boot button only</span>
+        </button>
       </div>
     </div>
   </section>
@@ -92,7 +103,9 @@
     </div>
     <ol class="steps-list">
       <li><strong>Clear Supports</strong> — The print profile includes supports for the screw holes. You can use the tip of a screwdriver to clear the supports.
-        <img src="../images/CBD_3.5/Supports.JPG" style="max-width: 500px; max-height: 500px; width: auto; height: auto;">
+        <div class="image-row">
+          <img src="../images/CBD_3.5/Supports.JPG" style="max-width: 500px; max-height: 500px; width: auto; height: auto;">
+        </div>
       </li>
       <li><strong>Insert Screen</strong> — Insert the CBD screen into the shell   making sure the USB-C port is facing the right way.
         
@@ -175,5 +188,6 @@
       © 2026 FizzyGlass. All rights reserved.
     </p>
   </footer>
+  <script src="../js/gallery.js" defer></script>
 </body>
 </html>
