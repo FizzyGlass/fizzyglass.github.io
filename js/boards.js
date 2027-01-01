@@ -12,14 +12,14 @@ window.BOARDS = [
     id: "fnk0104n",
     name: "Freenove/Hosyond FNK0104N (ESP32-S3, 3.5\" 480x320)",
     firmware: [
-      { name: "MeshMash 0.2.0 (Latest)", file: "./firmware/MeshMash.bin", offset: "0x0000", syncTime: true },
+      { name: "MeshMash 0.2.1 (Latest)", file: "./firmware/MeshMash.bin", offset: "0x0000", syncTime: true },
     ],
   },
   {
     id: "fnk0104s",
     name: "Freenove FNK0104S (ESP32-S3, 4.0\" 480x320)",
     firmware: [
-      { name: "MeshMash 0.2.0 (Latest)", file: "./firmware/MeshMash-fnk0104s.bin", offset: "0x0000", syncTime: true },
+      { name: "MeshMash 0.2.1 (Latest)", file: "./firmware/MeshMash-fnk0104s.bin", offset: "0x0000", syncTime: true },
     ],
   },
 ];
