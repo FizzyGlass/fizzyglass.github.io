@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>FizzyGlass Web Flasher</title>
+  <!-- Clickjacking defence (CWE-1021). GitHub Pages can't send X-Frame-Options or CSP frame-ancestors,
+       so the page stays hidden unless it is the top-level window. If it is framed, try to break out;
+       if the browser blocks that, the page just stays blank. -->
+  <style id="antiClickjack">html { display: none !important; }</style>
+  <script>
+    if (window.top === window.self) {
+      document.getElementById('antiClickjack').remove();
+    } else {
+      try { window.top.location = window.self.location; } catch (e) { /* stay hidden */ }
+    }
+  </script>
   <link rel="icon" href="./images/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="./images/icon.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="./images/apple-touch-icon.png">
